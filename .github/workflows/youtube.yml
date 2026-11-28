@@ -1,0 +1,21 @@
+name: Update YouTube subscribers
+on:
+  schedule:
+    - cron: '17 9 * * 5'   # كل يوم جمعة الساعة 12:17 ظهراً بتوقيت السعودية
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/youtube.mjs
+      - name: Commit
+        run: |
+          git config user.name "stats-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add youtube.json
+          git diff --cached --quiet || (git commit -m "update youtube subs" && git pull --rebase && git push)
