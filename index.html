@@ -250,6 +250,21 @@ h2 .g{color:var(--gold)}
 .vlad .lead{color:#c9b9a5}
 .vlad .hero-cta{justify-content:flex-start}
 
+/* ===== characters ===== */
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.char{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.3s}
+.char:hover{transform:translateY(-6px);border-color:rgba(196,153,107,.45);box-shadow:0 24px 60px -24px rgba(196,153,107,.35)}
+.char .pic{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,rgba(196,153,107,.22),transparent 60%),repeating-linear-gradient(-45deg,#14100c 0 14px,#110d0a 14px 28px)}
+.char .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.char .pic .ini{font-family:'Bebas Neue';font-size:96px;color:transparent;-webkit-text-stroke:1.5px rgba(196,153,107,.55);letter-spacing:4px;direction:ltr}
+.char .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--card))}
+.char .body{padding:22px 24px 26px}
+.char h3{font-family:'Bebas Neue';font-size:32px;letter-spacing:2px;line-height:1.1;direction:ltr;text-align:right}
+.char .role{display:inline-block;margin:8px 0 14px;padding:3px 12px;border-radius:999px;border:1px solid rgba(196,153,107,.4);background:rgba(196,153,107,.08);color:var(--green);font-size:12px;font-weight:900;letter-spacing:1px;direction:ltr}
+.char p{color:var(--muted);font-size:15px;line-height:1.85}
+@media (max-width:980px){.chars{grid-template-columns:1fr}}
+
 /* ===== streams ===== */
 .streams{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
 .vid{
@@ -370,6 +385,7 @@ footer{border-top:1px solid var(--line);padding:50px 5vw;display:flex;justify-co
   </a>
   <div class="nav-links" id="links">
     <a href="#about">مين أبو سويحل</a>
+    <a href="#characters">الشخصيات</a>
         <a href="#live">البث المباشر</a>
     <a href="#streams">البثوث</a>
     <a href="#platforms">الحسابات</a>
@@ -465,6 +481,26 @@ footer{border-top:1px solid var(--line);padding:50px 5vw;display:flex;justify-co
   </div>
 </section>
 
+<!-- ===== CHARACTERS ===== -->
+<section id="characters">
+  <div class="eyebrow rv">GTA CHARACTERS</div>
+  <h2 class="rv">الشخصيات <em>في المدينة</em></h2>
+  <div class="chars">
+    <div class="char rv">
+      <div class="pic"><span class="ini">VA</span><img src="characters/vladimir.jpg" alt="Vladimir Antenios" onerror="this.remove()"></div>
+      <div class="body"><h3>Vladimir Antenios</h3><span class="role">MINISTER</span><p>جاء من أفغانستان بعد سنين قاد فيها الحروب، وانتقل للعاصمة وصار نائب وزير شرطة لوس سانتوس، وبعدها تولّى وزارة الداخلية. معروف إنه يجمع بين الدبلوماسية والحنكة العسكرية، وصار من أكثر القادة تأثيراً في المدينة.</p></div>
+    </div>
+    <div class="char rv d1">
+      <div class="pic"><span class="ini">LW</span><img src="characters/lil-wzy.jpg" alt="Lil Wzy" onerror="this.remove()"></div>
+      <div class="body"><h3>Lil Wzy</h3><span class="role">CO BOSS</span><p>زعيم عصابة السكراب ومن أشهر الوجوه في المدينة. له هيبة وقاعدة كبيرة من المخلصين، وكان له دور كبير في صعود السكراب لين صارت من أقوى العصابات، وسبق إنه مسك رئاسة عصابات الجنوب. معروف بالحكمة والدهاء في إدارة الأزمات.</p></div>
+    </div>
+    <div class="char rv d2">
+      <div class="pic"><span class="ini">HN</span><img src="characters/harbor-nova.jpg" alt="Harbor Nova" onerror="this.remove()"></div>
+      <div class="body"><h3>Harbor Nova</h3><span class="role">POLICE OFFICER</span><p>ضابط في وزارة الداخلية، كرّس نفسه لحماية أمن المدينة وملاحقة الخارجين عن القانون. خبرته واسعة في الجانب العسكري والإداري، ويؤمن إن العدالة هي أساس استقرار المجتمع.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== STREAMS ===== -->
 <section id="streams">
   <div class="vlad rv" style="grid-template-columns:1fr">
@@ -510,6 +546,14 @@ footer{border-top:1px solid var(--line);padding:50px 5vw;display:flex;justify-co
     <a class="plat rv d2" style="--c:#e7e9ea" href="https://x.com/ASwe7l" target="_blank" rel="noopener">
       <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></div>
       <div><h3>إكس</h3><div class="h">@ASwe7l</div></div><span class="arrow">↗</span>
+    </a>
+    <a class="plat rv" style="--c:#e7e9ea" href="https://x.com/i/communities/1836421823178666345" target="_blank" rel="noopener">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></div>
+      <div><h3>مجتمع إكس</h3><div class="h">X Community</div></div><span class="arrow">↗</span>
+    </a>
+    <a class="plat rv d1" style="--c:#25d366" href="https://whatsapp.com/channel/0029Valjotc8fewjWURDUS3l" target="_blank" rel="noopener">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></div>
+      <div><h3>قناة الواتساب</h3><div class="h">WhatsApp Channel</div></div><span class="arrow">↗</span>
     </a>
   </div>
 </section>
@@ -569,6 +613,7 @@ footer{border-top:1px solid var(--line);padding:50px 5vw;display:flex;justify-co
     <a href="https://www.tiktok.com/@abuswe7ll" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
     <a href="https://x.com/ASwe7l" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
     <a href="https://discord.com/invite/AS7" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a20 20 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a20 20 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8z"/></svg></a>
+    <a href="https://whatsapp.com/channel/0029Valjotc8fewjWURDUS3l" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
   </div>
 </footer>
 
