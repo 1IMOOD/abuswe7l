@@ -77,5 +77,12 @@ async function tick() {
   render(data);
   setTimeout(tick, fast ? CONFIG.fastPoll : CONFIG.slowPoll);
 }
+// YouTube subscribers (updated weekly by GitHub Actions)
+get('youtube.json?t=' + Date.now()).then(y => {
+  for (const k of ['main', 'second']) {
+    if (y && y[k] && y[k].text) $$('.js-yt-' + k).forEach(el => el.textContent = y[k].text);
+  }
+}).catch(() => {});
+
 tick();
 })();
