@@ -13,9 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/update.mjs
+      - run: node scripts/videos.mjs
       - name: Commit
         run: |
           git config user.name "stats-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data.json
-          git diff --cached --quiet || (git commit -m "update stats" && git pull --rebase && git push)
+          [ -f videos.json ] && git add videos.json
+          git diff --cached --quiet || (git commit -m "update stats & videos" && git pull --rebase && git push)
