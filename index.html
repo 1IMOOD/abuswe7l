@@ -294,6 +294,15 @@ h2 .g{color:var(--gold)}
 .vid h3{font-size:18px;font-weight:900;line-height:1.5}
 .vid .v{color:var(--green);font-weight:700;margin-top:6px;font-size:15px}
 
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}
+.vid:hover .thumb img{transform:scale(1.06)}
+.thumb .play,.thumb .rank{z-index:2}
+.vid h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+body:not(.is-live) .player-wrap{aspect-ratio:auto}
+body:not(.is-live) .offline{position:relative;inset:auto;padding:56px 24px}
+@media (max-width:620px){.offline h3{font-size:30px}.offline .btn{font-size:14px;padding:11px 18px}}
+
 /* ===== platforms ===== */
 .plats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
 .plat{
@@ -396,7 +405,7 @@ main{overflow-x:clip}
     <a href="#about">مين أبو سويحل</a>
     <a href="#characters">الشخصيات</a>
         <a href="#live">البث المباشر</a>
-    <a href="#streams">البثوث</a>
+    <a href="#videos">البثوث</a>
     <a href="#platforms">الحسابات</a>
     <a href="#business">للإعلان</a>
   </div>
@@ -448,8 +457,11 @@ main{overflow-x:clip}
       <div>
         <img class="js-logo" alt="">
         <h3>أبو سويحل مو لايف الحين</h3>
-        <p>أول ما يبدأ البث يطلع لك هنا تلقائياً</p>
-        <a class="btn" href="https://kick.com/abuswe7l" target="_blank" rel="noopener">تابعه في كيك عشان يوصلك تنبيه</a>
+        <p>أول ما يبدأ البث يطلع لك هنا تلقائياً. ما عنده جدول ثابت، فتابع قناة الواتساب عشان يوصلك إعلان البث.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn" href="https://kick.com/abuswe7l" target="_blank" rel="noopener">تابعه في كيك عشان يوصلك تنبيه</a>
+          <a class="btn ghost" href="https://whatsapp.com/channel/0029Valjotc8fewjWURDUS3l" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg> قناة الواتساب: إعلانات البث</a>
+        </div>
       </div>
     </div>
   </div>
@@ -507,6 +519,17 @@ main{overflow-x:clip}
       <div class="pic"><span class="ini">HN</span><img src="characters/harbor-nova.webp" alt="Harbor Nova" onerror="this.remove()"></div>
       <div class="body"><h3>Harbor Nova</h3><span class="role">POLICE OFFICER</span><p>ضابط في وزارة الداخلية، كرّس نفسه لحماية أمن المدينة وملاحقة الخارجين عن القانون. خبرته واسعة في الجانب العسكري والإداري، ويؤمن إن العدالة هي أساس استقرار المجتمع.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ===== LATEST VIDEOS ===== -->
+<section id="videos" hidden>
+  <div class="eyebrow rv">LATEST VIDEOS</div>
+  <h2 class="rv">آخر <em>الفيديوهات</em></h2>
+  <p class="lead rv">جديد القناتين على يوتيوب، ويتحدث تلقائياً.</p>
+  <div class="streams" id="videoGrid"></div>
+  <div class="hero-cta" style="justify-content:flex-start;margin-top:30px">
+    <a class="btn ghost" href="https://www.youtube.com/@AbuSwe7l/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg> كل فيديوهات القناة</a>
   </div>
 </section>
 
@@ -667,6 +690,7 @@ for(let k=0;k<N;k++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random(
 </script>
 <a class="float-live" href="https://kick.com/abuswe7l" target="_blank" rel="noopener"><i></i>أبو سويحل لايف الحين · ادخل البث</a>
 <script src="live.js"></script>
+<script src="videos.js"></script>
 <script src="i18n.js"></script>
 </body>
 </html>
