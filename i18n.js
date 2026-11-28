@@ -4,6 +4,10 @@
    ============================================================ */
 (() => {
 const TXT = {
+  'أول ما يبدأ البث يطلع لك هنا تلقائياً. ما عنده جدول ثابت، فتابع قناة الواتساب عشان يوصلك إعلان البث.': 'The stream shows up here automatically the moment he goes live. There is no fixed schedule, so follow the WhatsApp channel to get the stream announcements.',
+  'قناة الواتساب: إعلانات البث': 'WhatsApp channel: stream alerts',
+  'جديد القناتين على يوتيوب، ويتحدث تلقائياً.': 'Fresh uploads from both YouTube channels, updated automatically.',
+  'كل فيديوهات القناة': 'All channel videos',
   'مين أبو سويحل': 'About',
   'الشخصيات': 'Characters',
   'البث المباشر': 'Live',
@@ -56,6 +60,7 @@ const TXT = {
 };
 // headings with inner highlight markup (matched by their Arabic text)
 const HEAD = {
+  'آخر الفيديوهات': 'Latest <em>Videos</em>',
   'البث المباشر': 'Live <em>Stream</em>',
   'جمهور ما ينكسر': 'An <em>Unbreakable</em> Audience',
   'مين أبو سويحل؟': 'Who is <em>Abu Swe7l</em>?',
