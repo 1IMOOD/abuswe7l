@@ -4,6 +4,7 @@
    ============================================================ */
 (() => {
 const TXT = {
+  '★ قائد الشخصيات': '★ The Leader',
   'أول ما يبدأ البث يطلع لك هنا تلقائياً. ما عنده جدول ثابت، فتابع قناة الواتساب عشان يوصلك إعلان البث.': 'The stream shows up here automatically the moment he goes live. There is no fixed schedule, so follow the WhatsApp channel to get the stream announcements.',
   'قناة الواتساب: إعلانات البث': 'WhatsApp channel: stream alerts',
   'جديد القناتين على يوتيوب، ويتحدث تلقائياً.': 'Fresh uploads from both YouTube channels, updated automatically.',
