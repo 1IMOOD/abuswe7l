@@ -19,6 +19,20 @@ const short = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' :
 
 let shown = null, playerOn = false;
 
+// 🔴 in the browser tab title while he is live (works with the AR/EN switch)
+let isLive = false, fixing = false;
+function liveTitle() {
+  if (fixing) return;
+  fixing = true;
+  const base = document.title.replace(/^🔴 [^|]*\| /, '');
+  const tag = document.documentElement.lang === 'en' ? '🔴 LIVE | ' : '🔴 لايف الحين | ';
+  const t = isLive ? tag + base : base;
+  if (document.title !== t) document.title = t;
+  fixing = false;
+}
+const titleEl = document.querySelector('title');
+if (titleEl) new MutationObserver(liveTitle).observe(titleEl, { childList: true, characterData: true, subtree: true });
+
 // logo for the offline card (reuse the embedded nav logo)
 const navLogo = document.querySelector('nav .logo img');
 $$('.js-logo').forEach(i => { if (navLogo) i.src = navLogo.src; else i.remove(); });
@@ -42,6 +56,7 @@ function render(d) {
 
   // live state
   document.body.classList.toggle('is-live', !!d.live);
+  isLive = !!d.live; liveTitle();
   $$('.js-viewers').forEach(el => el.textContent = fmt(d.viewers || 0));
   $$('.js-vc').forEach(el => el.textContent = d.live ? `${fmt(d.viewers || 0)} مشاهد الحين` : '');
   $$('.js-title').forEach(el => el.textContent = d.live ? (d.title || '') : '');
