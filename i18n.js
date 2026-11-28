@@ -135,7 +135,7 @@ function walk(root) {
   while ((n = w.nextNode())) {
     if (!/[؀-ۿ]/.test(n.nodeValue)) continue;
     const p = n.parentElement;
-    if (!p || p.closest('script,style,#typed')) continue;
+    if (!p || p.closest('script,style,#typed,.hero .en')) continue;
     const t = trText(n.nodeValue);
     if (t !== null) { if (!orig.has(n)) orig.set(n, n.nodeValue); n.nodeValue = t; }
   }
