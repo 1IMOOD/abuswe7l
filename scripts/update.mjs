@@ -11,9 +11,9 @@ if (!res.ok) { console.log('Kick returned', res.status, '- keeping old data.json
 const c = await res.json();
 const ls = c.livestream;
 const data = {
-  followers: c.followers_count ?? c.followersCount ?? 0,
+  followers: Number(c.followers_count ?? c.followersCount ?? 0),
   live: !!(ls && (ls.is_live ?? true)),
-  viewers: ls?.viewer_count ?? 0,
+  viewers: Number(ls?.viewer_count ?? 0),
   title: ls?.session_title ?? '',
   category: ls?.categories?.[0]?.name ?? '',
   updated: new Date().toISOString()
